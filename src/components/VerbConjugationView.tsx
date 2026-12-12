@@ -1,5 +1,15 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { VERB_CONJUGATIONS, KEIGO_VERBS } from '../data/verbConjugations';
+import {
+  GODAN_VOWEL_SHIFT,
+  TWELVE_FORM_RULES,
+  KAKU_12_SUMMARY,
+  MUST_KNOW_EXCEPTIONS,
+  GROUP1_IRU_ERU_EXCEPTIONS,
+  CONFUSING_FORMS_GUIDE,
+  DRILL_CHAIN_EXAMPLES,
+  DRILL_PRACTICE_VERBS,
+} from '../data/verbHandbookData';
 import { VerbConjugationItem, VerbGroup, VerbSubgroup } from '../types';
 import { speakJapanese } from '../utils/speech';
 import {
@@ -22,6 +32,7 @@ type SubMode = 'table' | 'practice';
 type GroupFilter = 'all' | VerbGroup | 'keigo';
 type SubgroupFilter = 'all' | VerbSubgroup;
 type ColumnTier = 'all' | 'basic' | 'advanced';
+type HandbookTab = 'groups' | 'rules' | 'summary' | 'confusing';
 
 type ConjugationFormKey =
   | 'masu'
@@ -81,21 +92,6 @@ const SUBGROUP_LABELS: Record<VerbSubgroup, string> = {
   'ku-gu': '〜く / 〜ぐ',
   su: '〜す',
 };
-
-const TWELVE_FORMS_GUIDE = [
-  { num: 1, name: 'Thể từ điển (辞書形)', desc: 'Dạng gốc nguyên thể (taberu, kaku, suru, kuru).' },
-  { num: 2, name: 'Thể 〜ます (-masu)', desc: 'Lịch sự cơ bản (tabemasu, kakimasu, shimasu, kimasu).' },
-  { num: 3, name: 'Thể 〜て (-te)', desc: 'Nối vế, yêu cầu, tiếp diễn, xin phép (tabete, kaite, shite, kite).' },
-  { num: 4, name: 'Thể 〜た (-ta)', desc: 'Quá khứ thân mật, trải nghiệm, lời khuyên (tabeta, kaita, shita, kita).' },
-  { num: 5, name: 'Thể 〜ない (-nai)', desc: 'Phủ định thân mật, cấm nhẹ, bắt buộc (tabenai, kakanai, shinai, konai).' },
-  { num: 6, name: 'Thể khả năng', desc: 'Có thể làm gì (taberareru, kakeru, dekiru, korareru).' },
-  { num: 7, name: 'Thể ý chí', desc: 'Ý định, rủ rê, quyết tâm (tabeyou, kakou, shiyou, koyou).' },
-  { num: 8, name: 'Thể bị động', desc: 'Chịu tác động/ảnh hưởng (taberareru, kakareru, sareru, korareru).' },
-  { num: 9, name: 'Thể sai khiến', desc: 'Bắt/cho phép làm gì (tabesaseru, kakaseru, saseru, kosaseru).' },
-  { num: 10, name: 'Thể sai khiến bị động', desc: 'Bị bắt phải làm gì (tabesaserareru, kakasareru, saserareru, kosaserareru).' },
-  { num: 11, name: 'Thể điều kiện 〜ば (-ba)', desc: 'Điều kiện/giả định (tabereba, kakeba, sureba, kureba).' },
-  { num: 12, name: 'Thể mệnh lệnh / cấm chỉ', desc: 'Ra lệnh (tabero, kake, shiro/seyo, koi) & cấm chỉ thêm な (taberu na, kaku na).' },
-];
 
 function shuffleArray<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -287,6 +283,8 @@ export const VerbConjugationView: React.FC = () => {
   const [hideConjugations, setHideConjugations] = useState(false);
   const [revealedCells, setRevealedCells] = useState<Set<string>>(new Set());
   const [showRules, setShowRules] = useState(false);
+  const [handbookTab, setHandbookTab] = useState<HandbookTab>('rules');
+  const [activeRuleFilter, setActiveRuleFilter] = useState<'all' | number>('all');
   const [activeAudioKey, setActiveAudioKey] = useState<string | null>(null);
 
   // Practice State
@@ -514,7 +512,7 @@ export const VerbConjugationView: React.FC = () => {
           <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-3 sm:p-4 space-y-3">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               {/* Group Filter Tabs */}
-              <div className="flex items-center gap-1 p-1 bg-gray-100 rounded-xl overflow-x-auto no-scrollbar">
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-xl w-full lg:w-auto">
                 {(
                   [
                     { key: 'all', label: `Tất cả (${counts.all})` },
@@ -551,7 +549,7 @@ export const VerbConjugationView: React.FC = () => {
                   }`}
                 >
                   <HelpCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <span>Cẩm nang 3 nhóm & 12 thể</span>
+                  <span>Cẩm nang chia 12 thể</span>
                   {showRules ? (
                     <ChevronUp className="w-3.5 h-3.5 shrink-0" />
                   ) : (
@@ -618,7 +616,7 @@ export const VerbConjugationView: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex items-center gap-1 p-1 bg-gray-100 rounded-xl">
+                <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-xl w-full sm:w-auto max-w-full">
                   {(
                     [
                       { key: 'all', label: 'Đầy đủ 12 thể' },
@@ -630,7 +628,7 @@ export const VerbConjugationView: React.FC = () => {
                       key={tier.key}
                       type="button"
                       onClick={() => setColumnTier(tier.key)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         columnTier === tier.key
                           ? 'bg-white text-rose-700 shadow-2xs'
                           : 'text-gray-600 hover:text-gray-900'
@@ -671,75 +669,479 @@ export const VerbConjugationView: React.FC = () => {
             {/* Collapsible Comprehensive Handbook */}
             {showRules && (
               <div className="pt-3 border-t border-gray-100 space-y-4">
-                {/* 1. Phân loại 3 nhóm động từ */}
-                <div className="space-y-2">
-                  <h3 className="text-xs sm:text-sm font-black text-gray-900">
-                    1. Phân loại 3 nhóm động từ trong tiếng Nhật (từ thể từ điển — 辞書形)
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
-                      <div className="font-black text-amber-900">Nhóm III (Bất quy tắc — グループ3)</div>
-                      <p className="text-amber-900/90 leading-relaxed">
-                        Gồm <strong className="font-japanese">する</strong> (làm) và{' '}
-                        <strong className="font-japanese">くる</strong> (đến — Hán Việt: LAI), cùng các từ ghép với{' '}
-                        <strong className="font-japanese">する</strong> (勉強する, 運転する, 連絡する, 貢献する, 推測する...).
-                      </p>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-1.5">
-                      <div className="font-black text-rose-900">Nhóm II (Nhóm ru — グループ2)</div>
-                      <p className="text-rose-900/90 leading-relaxed">
-                        Kết thúc bằng <strong className="font-japanese">〜る</strong> và âm tiết trước{' '}
-                        <strong className="font-japanese">〜る</strong> ở cột <strong>い (i)</strong> hoặc{' '}
-                        <strong>え (e)</strong> (食べる, 見る, 起きる, 寝る, 教える, 借りる...).
-                      </p>
-                      <p className="text-[11px] text-rose-800/85 bg-white/70 rounded-lg p-2 border border-rose-100 leading-relaxed">
-                        <strong>Ngoại lệ Nhóm I (tận cùng 〜る nhưng chia Nhóm I):</strong> 帰る (về), 走る (chạy), 入る (vào), 切る (cắt), 知る (biết), 要る (cần), 減る (giảm), 滑る (trượt), 焦る (nôn nóng), 限る (giới hạn), 参る, 御座る...
-                      </p>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                      <div className="font-black text-slate-900">Nhóm I (Nhóm u — グループ1)</div>
-                      <p className="text-slate-700 leading-relaxed">
-                        Đuôi thể từ điển kết thúc bằng 9 âm cột <strong>う (u)</strong>:{' '}
-                        <strong className="font-japanese text-gray-900">
-                          う、つ、る、む、ぶ、ぬ、く、ぐ、す
-                        </strong>{' '}
-                        (trừ Nhóm II và Nhóm III).
-                      </p>
-                      <p className="text-[11px] text-slate-600 leading-relaxed">
-                        <em>Ví dụ:</em> 買う, 待つ, 作る, 飲む, 遊ぶ, 死ぬ, 書く, 泳ぐ, 話す.
-                      </p>
-                    </div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm sm:text-base font-black text-gray-900">
+                      Cẩm Nang Chia 12 Thể Động Từ Tiếng Nhật
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-gray-500">
+                      Hệ thống quy tắc – cách chia – ngoại lệ – ví dụ và phương pháp luyện tập
+                    </p>
                   </div>
-                </div>
 
-                {/* 2. Hệ thống 12 thể & dạng chia động từ cốt lõi */}
-                <div className="space-y-2">
-                  <h3 className="text-xs sm:text-sm font-black text-gray-900">
-                    2. Hệ thống 12 thể & dạng chia động từ cốt lõi
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
-                    {TWELVE_FORMS_GUIDE.map((f) => (
-                      <div
-                        key={f.num}
-                        className="p-2.5 rounded-xl bg-gray-50 border border-gray-200/70 space-y-0.5"
+                  <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-xl w-full sm:w-auto">
+                    {(
+                      [
+                        { key: 'groups', label: 'I. 3 Nhóm' },
+                        { key: 'rules', label: 'II. 12 Thể' },
+                        { key: 'summary', label: 'III–IV. Tóm tắt & Ngoại lệ' },
+                        { key: 'confusing', label: 'V–VI. Phân biệt & Luyện' },
+                      ] as const
+                    ).map((t) => (
+                      <button
+                        key={t.key}
+                        type="button"
+                        onClick={() => setHandbookTab(t.key)}
+                        className={`px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                          handbookTab === t.key
+                            ? 'bg-white text-rose-700 shadow-2xs'
+                            : 'text-gray-600 hover:text-gray-900'
+                        }`}
                       >
-                        <div className="font-bold text-gray-900">
-                          <span className="text-rose-600 mr-1">{f.num}.</span>
-                          {f.name}
-                        </div>
-                        <p className="text-[11px] text-gray-600 leading-relaxed">{f.desc}</p>
-                      </div>
+                        {t.label}
+                      </button>
                     ))}
                   </div>
-                  <p className="text-[11px] text-amber-900 bg-amber-50/70 border border-amber-200/70 rounded-xl px-3 py-2 leading-relaxed">
-                    <strong>Lưu ý kính ngữ nâng cao:</strong> <span className="font-japanese font-bold">尊敬語</span> (tôn kính ngữ) và{' '}
-                    <span className="font-japanese font-bold">謙譲語</span> (khiêm nhường ngữ) thường dùng các động từ đặc biệt như{' '}
-                    <span className="font-japanese">召し上がる, いらっしゃる, いただく, 申し上げる, 伺う</span> hoặc cấu trúc{' '}
-                    <span className="font-japanese">お〜になる / お〜する</span>. Chọn tab <strong>Kính ngữ Keigo</strong> để xem bảng chi tiết.
-                  </p>
                 </div>
+
+                {/* TAB I: 3 NHÓM ĐỘNG TỪ */}
+                {handbookTab === 'groups' && (
+                  <div className="space-y-3 text-xs">
+                    <p className="text-gray-600 leading-relaxed">
+                      Trước khi học chia 12 thể, phải xác định đúng nhóm động từ. Chia sai nhóm thì các thể phía sau đều sai.
+                    </p>
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                      {/* Nhóm I */}
+                      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <div>
+                          <div className="font-black text-slate-900">
+                            1. Động từ Nhóm I — <span className="font-japanese">五段動詞（ごだんどうし）</span>
+                          </div>
+                          <p className="text-slate-700 mt-1 leading-relaxed">
+                            Âm cuối thuộc hàng <strong>う</strong> (う・つ・る・む・ぶ・ぬ・く・ぐ・す). Khi chia, âm cuối thay đổi theo 5 hàng{' '}
+                            <strong className="font-japanese">あ・い・う・え・お</strong>.
+                          </p>
+                        </div>
+                        <div className="text-[11px] text-slate-700 bg-white rounded-lg p-2 border border-slate-200/80 font-japanese leading-relaxed">
+                          書く（かく）viết · 聞く（きく）nghe · 話す（はなす）nói · 待つ（まつ）đợi · 飲む（のむ）uống · 遊ぶ（あそぶ）chơi · 帰る（かえる）về · 買う（かう）mua
+                        </div>
+                        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                          <table className="w-full text-[11px] text-left border-collapse">
+                            <thead className="bg-slate-100 text-slate-700 font-bold">
+                              <tr>
+                                <th className="px-2.5 py-1.5">Hàng</th>
+                                <th className="px-2.5 py-1.5">Biến đổi (書く)</th>
+                                <th className="px-2.5 py-1.5">Dùng cho</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100">
+                              {GODAN_VOWEL_SHIFT.map((r) => (
+                                <tr key={r.row}>
+                                  <td className="px-2.5 py-1 font-japanese font-bold text-rose-700">{r.row}</td>
+                                  <td className="px-2.5 py-1 font-japanese font-bold text-gray-900">{r.form}</td>
+                                  <td className="px-2.5 py-1 text-gray-600">{r.note}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      {/* Nhóm II */}
+                      <div className="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-2.5">
+                        <div>
+                          <div className="font-black text-rose-900">
+                            2. Động từ Nhóm II — <span className="font-japanese">一段動詞（いちだんどうし）</span>
+                          </div>
+                          <p className="text-rose-900/90 mt-1 leading-relaxed">
+                            Thường kết thúc bằng <strong>いる</strong> hoặc <strong>える</strong>, chỉ cần <strong>bỏ る</strong> để ghép đuôi:
+                          </p>
+                        </div>
+                        <div className="bg-white/80 rounded-lg p-2.5 border border-rose-100 space-y-1">
+                          <div className="font-japanese font-bold text-rose-800">
+                            食べる → 食べ + phần đuôi cần thiết
+                          </div>
+                          <p className="text-[11px] text-rose-900/85 font-japanese leading-relaxed">
+                            食べる（たべる）ăn · 見る（みる）xem · 起きる（おきる）thức dậy · 寝る（ねる）ngủ · 借りる（かりる）mượn · 教える（おしえる）dạy
+                          </p>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-amber-50/90 border border-amber-200/80 text-[11px] text-amber-900 leading-relaxed">
+                          <strong>Cảnh báo:</strong> Một số từ tận cùng いる・える vẫn là <strong>Nhóm I</strong> (帰る, 入る, 走る, 切る, 知る, 要る, 減る, 滑る...). Không thấy いる/える là mặc định xếp Nhóm II!
+                        </div>
+                      </div>
+
+                      {/* Nhóm III */}
+                      <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2.5">
+                        <div>
+                          <div className="font-black text-amber-900">
+                            3. Động từ Nhóm III — <span className="font-japanese">不規則動詞（ふきそくどうし）</span>
+                          </div>
+                          <p className="text-amber-900/90 mt-1 leading-relaxed">
+                            Có 2 động từ bất quy tắc gốc phải nhớ riêng:
+                          </p>
+                        </div>
+                        <div className="rounded-lg border border-amber-200 bg-white overflow-hidden">
+                          <table className="w-full text-xs text-left border-collapse">
+                            <thead className="bg-amber-100/70 text-amber-950 font-bold">
+                              <tr>
+                                <th className="px-3 py-1.5">Từ điển</th>
+                                <th className="px-3 py-1.5">Nghĩa</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-amber-100">
+                              <tr>
+                                <td className="px-3 py-1.5 font-japanese font-bold text-gray-900">する</td>
+                                <td className="px-3 py-1.5 text-gray-700">làm</td>
+                              </tr>
+                              <tr>
+                                <td className="px-3 py-1.5 font-japanese font-bold text-gray-900">来る（くる）</td>
+                                <td className="px-3 py-1.5 text-gray-700">đến</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <div className="bg-white/80 rounded-lg p-2.5 border border-amber-200/70 text-[11px] text-amber-950 space-y-1">
+                          <div className="font-bold">Danh động từ ghép với する chia giống する:</div>
+                          <div className="font-japanese">
+                            勉強する → 勉強します / 運動する → 運動します / 掃除する → 掃除します
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB II: QUY TẮC CHIA 12 THỂ */}
+                {handbookTab === 'rules' && (
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setActiveRuleFilter('all')}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                          activeRuleFilter === 'all'
+                            ? 'bg-rose-600 border-rose-600 text-white'
+                            : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                        }`}
+                      >
+                        Tất cả 12 thể
+                      </button>
+                      {TWELVE_FORM_RULES.map((r) => (
+                        <button
+                          key={r.id}
+                          type="button"
+                          onClick={() => setActiveRuleFilter(r.num)}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                            activeRuleFilter === r.num
+                              ? 'bg-rose-600 border-rose-600 text-white'
+                              : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                          }`}
+                        >
+                          {r.num}. {r.title.replace('Thể ', '')}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+                      {TWELVE_FORM_RULES.filter(
+                        (r) => activeRuleFilter === 'all' || r.num === activeRuleFilter
+                      ).map((rule) => (
+                        <div
+                          key={rule.id}
+                          className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-200/80 space-y-2.5"
+                        >
+                          <div className="flex items-start justify-between gap-2 border-b border-gray-200/70 pb-2">
+                            <div>
+                              <div className="font-black text-gray-900 text-xs sm:text-sm">
+                                <span className="text-rose-600 mr-1">{rule.num}.</span>
+                                {rule.title}{' '}
+                                <span className="font-japanese font-bold text-gray-500 text-xs">
+                                  — {rule.japaneseName}
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-gray-600 mt-0.5 leading-relaxed">
+                                {rule.usage}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-1.5 text-[11px] sm:text-xs">
+                            <div className="bg-white rounded-lg p-2 border border-gray-200/70">
+                              <span className="font-bold text-slate-800">Nhóm I:</span>{' '}
+                              <span className="text-gray-700">{rule.group1Rule}</span>
+                              <div className="font-japanese text-gray-900 font-semibold mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                                {rule.group1Examples.map((ex) => (
+                                  <span key={ex}>{ex}</span>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                              <div className="bg-white rounded-lg p-2 border border-gray-200/70">
+                                <span className="font-bold text-rose-800">Nhóm II:</span>{' '}
+                                <span className="text-gray-700">{rule.group2Rule}</span>
+                                <div className="font-japanese text-gray-900 font-semibold mt-0.5">
+                                  {rule.group2Examples.join(' / ')}
+                                </div>
+                              </div>
+                              <div className="bg-white rounded-lg p-2 border border-gray-200/70">
+                                <span className="font-bold text-amber-800">Nhóm III:</span>
+                                <div className="font-japanese text-gray-900 font-semibold mt-0.5">
+                                  {rule.group3Examples.join(' / ')}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {rule.extraTable && (
+                            <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                              <table className="w-full text-[11px] text-left border-collapse">
+                                <thead className="bg-gray-100 text-gray-700 font-bold">
+                                  <tr>
+                                    {rule.extraTable.headers.map((h) => (
+                                      <th key={h} className="px-2.5 py-1.5 whitespace-nowrap">
+                                        {h}
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-gray-100">
+                                  {rule.extraTable.rows.map((row, idx) => (
+                                    <tr key={idx}>
+                                      {row.map((cell, cIdx) => (
+                                        <td
+                                          key={cIdx}
+                                          className="px-2.5 py-1 font-japanese text-gray-800 whitespace-nowrap"
+                                        >
+                                          {cell}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+
+                          {rule.exceptionNote && (
+                            <div className="p-2 rounded-lg bg-amber-50 border border-amber-200/80 text-[11px] font-semibold text-amber-900">
+                              {rule.exceptionNote}
+                            </div>
+                          )}
+
+                          {rule.exampleSentence && (
+                            <div className="p-2 rounded-lg bg-white border border-rose-100 flex items-center justify-between gap-2">
+                              <div className="min-w-0">
+                                <div className="font-japanese font-bold text-gray-900">
+                                  {rule.exampleSentence.jp}
+                                </div>
+                                <div className="text-[11px] text-rose-700">
+                                  {rule.exampleSentence.vi}
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => speakJapanese(toSpeakableJapanese(rule.exampleSentence!.jp), 0.9)}
+                                className="p-1.5 rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50 shrink-0 cursor-pointer"
+                                title="Nghe ví dụ"
+                              >
+                                <Volume2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          )}
+
+                          {rule.structures && rule.structures.length > 0 && (
+                            <div className="text-[11px] text-gray-700 space-y-0.5">
+                              <span className="font-bold text-gray-800">Cấu trúc hay gặp:</span>
+                              <ul className="list-disc list-inside space-y-0.5">
+                                {rule.structures.map((st) => (
+                                  <li key={st}>{st}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          {rule.tip && (
+                            <div className="p-2 rounded-lg bg-rose-50/70 border border-rose-100 text-[11px] text-rose-900 leading-relaxed">
+                              <strong>Lưu ý:</strong> {rule.tip}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB III & IV: BẢNG TỔNG HỢP NHANH & NGOẠI LỆ */}
+                {handbookTab === 'summary' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+                    <div className="space-y-2">
+                      <h4 className="font-black text-gray-900 text-xs sm:text-sm">
+                        III. Bảng tổng hợp nhanh 12 thể — Ví dụ: <span className="font-japanese text-rose-700">書く（かく）</span>
+                      </h4>
+                      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                        <table className="w-full text-xs text-left border-collapse">
+                          <thead className="bg-gray-50 text-gray-700 font-bold border-b border-gray-200">
+                            <tr>
+                              <th className="px-3 py-2">Thể</th>
+                              <th className="px-3 py-2">Dạng chia</th>
+                              <th className="px-3 py-2 text-right">Nghe</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-gray-100">
+                            {KAKU_12_SUMMARY.map((row) => (
+                              <tr key={row.num} className="hover:bg-rose-50/30">
+                                <td className="px-3 py-1.5 font-semibold text-gray-700">
+                                  {row.num}. {row.form}
+                                </td>
+                                <td className="px-3 py-1.5 font-japanese font-bold text-gray-900">
+                                  {row.value}
+                                </td>
+                                <td className="px-3 py-1.5 text-right">
+                                  <button
+                                    type="button"
+                                    onClick={() => speakJapanese(row.value, 0.88)}
+                                    className="p-1 rounded-md text-gray-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                                    title={`Nghe ${row.value}`}
+                                  >
+                                    <Volume2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="font-black text-gray-900 text-xs sm:text-sm">
+                        IV. Những ngoại lệ phải thuộc lòng
+                      </h4>
+                      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                        <table className="w-full text-xs text-left border-collapse">
+                          <thead className="bg-amber-50 text-amber-950 font-bold border-b border-amber-200">
+                            <tr>
+                              <th className="px-3 py-2">Động từ</th>
+                              <th className="px-3 py-2">Quy tắc đúng</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-gray-100">
+                            {MUST_KNOW_EXCEPTIONS.map((item) => (
+                              <tr key={item.verb} className="hover:bg-amber-50/30">
+                                <td className="px-3 py-1.5 font-japanese font-bold text-rose-700 whitespace-nowrap">
+                                  {item.verb}
+                                </td>
+                                <td className="px-3 py-1.5 font-japanese font-semibold text-gray-900">
+                                  {item.rule}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-1.5">
+                        <div className="font-bold text-rose-900">
+                          Đặc biệt: Đuôi いる・える nhưng vẫn thuộc Nhóm I
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 font-japanese font-bold text-gray-900">
+                          {GROUP1_IRU_ERU_EXCEPTIONS.map((w) => (
+                            <span
+                              key={w}
+                              className="px-2 py-0.5 rounded-md bg-white border border-rose-200 text-xs"
+                            >
+                              {w}
+                            </span>
+                          ))}
+                        </div>
+                        <p className="text-[11px] text-rose-800">
+                          Không được thấy đuôi いる・える là mặc định xếp vào Nhóm II.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB V & VI: PHÂN BIỆT NHANH & PHƯƠNG PHÁP LUYỆN */}
+                {handbookTab === 'confusing' && (
+                  <div className="space-y-4 text-xs">
+                    <div className="space-y-2">
+                      <h4 className="font-black text-gray-900 text-xs sm:text-sm">
+                        V. Cách phân biệt nhanh các thể dễ nhầm
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {CONFUSING_FORMS_GUIDE.map((block) => (
+                          <div
+                            key={block.title}
+                            className="p-3 rounded-xl bg-gray-50 border border-gray-200/80 space-y-2"
+                          >
+                            <div className="font-bold text-gray-900">{block.title}</div>
+                            <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                              <table className="w-full text-xs text-left border-collapse">
+                                <thead className="bg-gray-100 text-gray-700 font-bold">
+                                  <tr>
+                                    {block.headers.map((h) => (
+                                      <th key={h} className="px-2.5 py-1.5">
+                                        {h}
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-gray-100">
+                                  {block.rows.map((r, rIdx) => (
+                                    <tr key={rIdx}>
+                                      {r.map((c, cIdx) => (
+                                        <td key={cIdx} className="px-2.5 py-1 font-japanese font-bold text-gray-900">
+                                          {c}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                            <p className="text-[11px] text-rose-800 leading-relaxed">{block.note}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+                      <h4 className="font-black text-amber-950 text-xs sm:text-sm">
+                        VI. Phương pháp luyện chia động từ hiệu quả
+                      </h4>
+                      <p className="text-amber-900 leading-relaxed">
+                        Không nên học thuộc từng động từ một cách rời rạc. Hãy học theo nhóm và luyện chuyển đổi liên tục theo chuỗi 12 thể:
+                      </p>
+                      <div className="p-2.5 rounded-lg bg-white border border-amber-200 font-japanese font-bold text-gray-900 leading-relaxed flex items-center justify-between gap-2">
+                        <span>{DRILL_CHAIN_EXAMPLES[0]}</span>
+                        <button
+                          type="button"
+                          onClick={() => speakJapanese(DRILL_CHAIN_EXAMPLES[0].replace(/→/g, '、'), 0.85)}
+                          className="p-1.5 rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50 shrink-0 cursor-pointer"
+                          title="Nghe chuỗi chia 書く"
+                        >
+                          <Volume2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-amber-950">
+                        <span className="font-semibold">Sau đó thay bằng các động từ chuẩn:</span>
+                        {DRILL_PRACTICE_VERBS.map((v) => (
+                          <span
+                            key={v}
+                            className="px-2 py-0.5 rounded-md bg-white border border-amber-200 font-japanese font-bold"
+                          >
+                            {v}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="text-[11px] text-amber-900/90 leading-relaxed pt-1 border-t border-amber-200/70">
+                        <strong>Mở rộng trong bảng 12 thể &amp; Kính ngữ:</strong> Bảng tra cứu phía dưới có thêm cột <strong>Sai khiến bị động</strong> (〜させられる) và tab <strong>Kính ngữ Keigo</strong> (<span className="font-japanese">尊敬語・謙譲語</span>) để luyện toàn diện từ N5 lên N3–N2.
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -1077,7 +1479,7 @@ export const VerbConjugationView: React.FC = () => {
             <div className="space-y-2.5">
               <div className="space-y-1">
                 <label className="text-[11px] font-bold text-gray-500 block">Phạm vi nhóm:</label>
-                <div className="flex items-center gap-1 p-1 bg-gray-100 rounded-xl">
+                <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-xl">
                   {(['all', 'III', 'II', 'I'] as const).map((g) => (
                     <button
                       key={g}
