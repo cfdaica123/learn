@@ -13,7 +13,7 @@ export interface VocabularyItem {
   note?: string; // Ghi chú thêm
 }
 
-export type StudyMode = 'flashcard' | 'quiz' | 'list' | 'grammar' | 'conjugation' | 'topics';
+export type StudyMode = 'flashcard' | 'quiz' | 'list' | 'grammar' | 'conjugation' | 'transitive' | 'topics';
 
 export interface TopicVocabularyItem {
   id: string;

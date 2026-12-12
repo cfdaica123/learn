@@ -1,6 +1,6 @@
 import React from 'react';
 import { StudyMode, JLPTLevel } from '../types';
-import { BookOpen, Sparkles, CheckCircle2, RotateCw, Trophy, BookMarked, HardDrive, TableProperties, FolderOpen } from 'lucide-react';
+import { BookOpen, Sparkles, CheckCircle2, RotateCw, Trophy, BookMarked, HardDrive, TableProperties, FolderOpen, Columns2 } from 'lucide-react';
 import mountainLogoImg from '../assets/images/mountain_logo_1792384187876.jpg';
 
 interface HeaderProps {
@@ -201,6 +201,19 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <TableProperties className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-rose-500 shrink-0" />
               <span>Chia động từ</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onSelectMode('transitive')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs lg:text-[13px] font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                currentMode === 'transitive'
+                  ? 'bg-white text-rose-700 shadow-xs font-bold'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <Columns2 className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-rose-500 shrink-0" />
+              <span>Tự / Tha</span>
             </button>
 
             <button
