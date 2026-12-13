@@ -71,17 +71,17 @@ const FORM_LABEL_MAP: Record<ConjugationFormKey, string> = FORM_COLUMNS.reduce(
 const GROUP_STYLES: Record<VerbGroup, { label: string; textClass: string; rowTint: string }> = {
   III: {
     label: 'III',
-    textClass: 'text-amber-700 bg-amber-50 border-amber-200',
-    rowTint: 'bg-amber-50/25',
+    textClass: 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800',
+    rowTint: 'bg-amber-50/25 dark:bg-amber-950/20',
   },
   II: {
     label: 'II',
-    textClass: 'text-rose-700 bg-rose-50 border-rose-200',
+    textClass: 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800',
     rowTint: '',
   },
   I: {
     label: 'I',
-    textClass: 'text-slate-700 bg-slate-100 border-slate-200',
+    textClass: 'text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700',
     rowTint: '',
   },
 };
@@ -457,7 +457,7 @@ export const VerbConjugationView: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-4 sm:space-y-5 pb-8">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 rounded-2xl p-4 sm:p-6 text-white shadow-sm relative overflow-hidden">
+      <div className="bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 dark:from-rose-700 dark:via-rose-800 dark:to-amber-700 rounded-2xl p-4 sm:p-6 text-white shadow-sm relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="text-xs font-semibold text-rose-100 flex flex-wrap items-center gap-2">
@@ -482,7 +482,7 @@ export const VerbConjugationView: React.FC = () => {
               onClick={() => setSubMode('table')}
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                 subMode === 'table'
-                  ? 'bg-white text-rose-700 shadow-xs'
+                  ? 'bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 shadow-xs'
                   : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
             >
@@ -494,7 +494,7 @@ export const VerbConjugationView: React.FC = () => {
               onClick={() => setSubMode('practice')}
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                 subMode === 'practice'
-                  ? 'bg-white text-rose-700 shadow-xs'
+                  ? 'bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 shadow-xs'
                   : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
             >
@@ -509,10 +509,10 @@ export const VerbConjugationView: React.FC = () => {
       {subMode === 'table' ? (
         <div className="space-y-4">
           {/* Controls & Quick Handbook Toggle */}
-          <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-3 sm:p-4 space-y-3">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-xs p-3 sm:p-4 space-y-3 transition-colors">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               {/* Group Filter Tabs */}
-              <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-xl w-full lg:w-auto">
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 dark:bg-slate-800 rounded-xl w-full lg:w-auto">
                 {(
                   [
                     { key: 'all', label: `Tất cả (${counts.all})` },
@@ -528,8 +528,8 @@ export const VerbConjugationView: React.FC = () => {
                     onClick={() => handleSelectGroup(tab.key)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer tabular-nums ${
                       groupFilter === tab.key
-                        ? 'bg-white text-rose-700 shadow-2xs'
-                        : 'text-gray-600 hover:text-gray-900'
+                        ? 'bg-white dark:bg-slate-700 text-rose-700 dark:text-rose-300 shadow-2xs'
+                        : 'text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white'
                     }`}
                   >
                     {tab.label}
@@ -544,11 +544,11 @@ export const VerbConjugationView: React.FC = () => {
                   onClick={() => setShowRules((prev) => !prev)}
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     showRules
-                      ? 'bg-amber-50 border-amber-300 text-amber-800'
-                      : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                      ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-200'
+                      : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-700'
                   }`}
                 >
-                  <HelpCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <HelpCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                   <span>Cẩm nang chia 12 thể</span>
                   {showRules ? (
                     <ChevronUp className="w-3.5 h-3.5 shrink-0" />
@@ -563,7 +563,7 @@ export const VerbConjugationView: React.FC = () => {
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     hideConjugations
                       ? 'bg-rose-600 border-rose-600 text-white shadow-2xs'
-                      : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                      : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-700'
                   }`}
                 >
                   {hideConjugations ? (
@@ -580,17 +580,17 @@ export const VerbConjugationView: React.FC = () => {
 
             {/* Nhóm I Subgroup Tabs + Column Tier Switcher */}
             {groupFilter !== 'keigo' && (
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-gray-100">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-gray-100 dark:border-slate-800">
                 {groupFilter === 'I' ? (
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-bold text-gray-500 mr-1">Đuôi Nhóm I:</span>
+                    <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400 mr-1">Đuôi Nhóm I:</span>
                     <button
                       type="button"
                       onClick={() => setSubgroupFilter('all')}
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer tabular-nums ${
                         subgroupFilter === 'all'
                           ? 'bg-rose-600 border-rose-600 text-white'
-                          : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                          : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
                       }`}
                     >
                       Tất cả ({counts.I})
@@ -603,7 +603,7 @@ export const VerbConjugationView: React.FC = () => {
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold font-japanese border transition-colors cursor-pointer tabular-nums ${
                           subgroupFilter === sg
                             ? 'bg-rose-600 border-rose-600 text-white'
-                            : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                            : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
                         }`}
                       >
                         {SUBGROUP_LABELS[sg]} ({counts.subgroups[sg]})
@@ -611,12 +611,12 @@ export const VerbConjugationView: React.FC = () => {
                     ))}
                   </div>
                 ) : (
-                  <div className="text-xs text-gray-500 font-medium">
+                  <div className="text-xs text-gray-500 dark:text-slate-400 font-medium">
                     Hiển thị cột chia thể:
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-xl w-full sm:w-auto max-w-full">
+                <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 dark:bg-slate-800 rounded-xl w-full sm:w-auto max-w-full">
                   {(
                     [
                       { key: 'all', label: 'Đầy đủ 12 thể' },
@@ -630,8 +630,8 @@ export const VerbConjugationView: React.FC = () => {
                       onClick={() => setColumnTier(tier.key)}
                       className={`px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         columnTier === tier.key
-                          ? 'bg-white text-rose-700 shadow-2xs'
-                          : 'text-gray-600 hover:text-gray-900'
+                          ? 'bg-white dark:bg-slate-700 text-rose-700 dark:text-rose-300 shadow-2xs'
+                          : 'text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white'
                       }`}
                     >
                       {tier.label}
@@ -643,7 +643,7 @@ export const VerbConjugationView: React.FC = () => {
 
             {/* Search Input */}
             <div className="relative">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-gray-400 dark:text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
@@ -653,13 +653,13 @@ export const VerbConjugationView: React.FC = () => {
                     ? 'Tìm kính ngữ (いらっしゃる, いただく), động từ gốc, hoặc ghi chú...'
                     : 'Tìm động từ (食べる, 食べれば, 買わされる), Hán Việt, hoặc nghĩa tiếng Việt...'
                 }
-                className="w-full pl-9 pr-9 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-rose-500 focus:bg-white transition-all"
+                className="w-full pl-9 pr-9 py-2 text-xs sm:text-sm bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 rounded-xl focus:outline-rose-500 focus:bg-white dark:focus:bg-slate-800 transition-all"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold px-1 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-slate-300 text-xs font-bold px-1 cursor-pointer"
                 >
                   ✕
                 </button>
@@ -668,18 +668,18 @@ export const VerbConjugationView: React.FC = () => {
 
             {/* Collapsible Comprehensive Handbook */}
             {showRules && (
-              <div className="pt-3 border-t border-gray-100 space-y-4">
+              <div className="pt-3 border-t border-gray-100 dark:border-slate-800 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm sm:text-base font-black text-gray-900">
+                    <h3 className="text-sm sm:text-base font-black text-gray-900 dark:text-slate-100">
                       Cẩm Nang Chia 12 Thể Động Từ Tiếng Nhật
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-gray-500">
+                    <p className="text-[11px] sm:text-xs text-gray-500 dark:text-slate-400">
                       Hệ thống quy tắc – cách chia – ngoại lệ – ví dụ và phương pháp luyện tập
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-xl w-full sm:w-auto">
+                  <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 dark:bg-slate-800 rounded-xl w-full sm:w-auto">
                     {(
                       [
                         { key: 'groups', label: 'I. 3 Nhóm' },
@@ -694,8 +694,8 @@ export const VerbConjugationView: React.FC = () => {
                         onClick={() => setHandbookTab(t.key)}
                         className={`px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                           handbookTab === t.key
-                            ? 'bg-white text-rose-700 shadow-2xs'
-                            : 'text-gray-600 hover:text-gray-900'
+                            ? 'bg-white dark:bg-slate-700 text-rose-700 dark:text-rose-300 shadow-2xs'
+                            : 'text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white'
                         }`}
                       >
                         {t.label}
@@ -707,39 +707,39 @@ export const VerbConjugationView: React.FC = () => {
                 {/* TAB I: 3 NHÓM ĐỘNG TỪ */}
                 {handbookTab === 'groups' && (
                   <div className="space-y-3 text-xs">
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-gray-600 dark:text-slate-400 leading-relaxed">
                       Trước khi học chia 12 thể, phải xác định đúng nhóm động từ. Chia sai nhóm thì các thể phía sau đều sai.
                     </p>
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
                       {/* Nhóm I */}
-                      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                      <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
                         <div>
-                          <div className="font-black text-slate-900">
+                          <div className="font-black text-slate-900 dark:text-slate-100">
                             1. Động từ Nhóm I — <span className="font-japanese">五段動詞（ごだんどうし）</span>
                           </div>
-                          <p className="text-slate-700 mt-1 leading-relaxed">
+                          <p className="text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">
                             Âm cuối thuộc hàng <strong>う</strong> (う・つ・る・む・ぶ・ぬ・く・ぐ・す). Khi chia, âm cuối thay đổi theo 5 hàng{' '}
                             <strong className="font-japanese">あ・い・う・え・お</strong>.
                           </p>
                         </div>
-                        <div className="text-[11px] text-slate-700 bg-white rounded-lg p-2 border border-slate-200/80 font-japanese leading-relaxed">
+                        <div className="text-[11px] text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 rounded-lg p-2 border border-slate-200/80 dark:border-slate-700 font-japanese leading-relaxed">
                           書く（かく）viết · 聞く（きく）nghe · 話す（はなす）nói · 待つ（まつ）đợi · 飲む（のむ）uống · 遊ぶ（あそぶ）chơi · 帰る（かえる）về · 買う（かう）mua
                         </div>
-                        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                        <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                           <table className="w-full text-[11px] text-left border-collapse">
-                            <thead className="bg-slate-100 text-slate-700 font-bold">
+                            <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">
                               <tr>
                                 <th className="px-2.5 py-1.5">Hàng</th>
                                 <th className="px-2.5 py-1.5">Biến đổi (書く)</th>
                                 <th className="px-2.5 py-1.5">Dùng cho</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                               {GODAN_VOWEL_SHIFT.map((r) => (
                                 <tr key={r.row}>
-                                  <td className="px-2.5 py-1 font-japanese font-bold text-rose-700">{r.row}</td>
-                                  <td className="px-2.5 py-1 font-japanese font-bold text-gray-900">{r.form}</td>
-                                  <td className="px-2.5 py-1 text-gray-600">{r.note}</td>
+                                  <td className="px-2.5 py-1 font-japanese font-bold text-rose-700 dark:text-rose-400">{r.row}</td>
+                                  <td className="px-2.5 py-1 font-japanese font-bold text-gray-900 dark:text-slate-100">{r.form}</td>
+                                  <td className="px-2.5 py-1 text-gray-600 dark:text-slate-400">{r.note}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -748,59 +748,59 @@ export const VerbConjugationView: React.FC = () => {
                       </div>
 
                       {/* Nhóm II */}
-                      <div className="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-2.5">
+                      <div className="p-3.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/35 border border-rose-200/80 dark:border-rose-900/60 space-y-2.5">
                         <div>
-                          <div className="font-black text-rose-900">
+                          <div className="font-black text-rose-900 dark:text-rose-200">
                             2. Động từ Nhóm II — <span className="font-japanese">一段動詞（いちだんどうし）</span>
                           </div>
-                          <p className="text-rose-900/90 mt-1 leading-relaxed">
+                          <p className="text-rose-900/90 dark:text-rose-200/90 mt-1 leading-relaxed">
                             Thường kết thúc bằng <strong>いる</strong> hoặc <strong>える</strong>, chỉ cần <strong>bỏ る</strong> để ghép đuôi:
                           </p>
                         </div>
-                        <div className="bg-white/80 rounded-lg p-2.5 border border-rose-100 space-y-1">
-                          <div className="font-japanese font-bold text-rose-800">
+                        <div className="bg-white/80 dark:bg-slate-900/80 rounded-lg p-2.5 border border-rose-100 dark:border-rose-900/50 space-y-1">
+                          <div className="font-japanese font-bold text-rose-800 dark:text-rose-300">
                             食べる → 食べ + phần đuôi cần thiết
                           </div>
-                          <p className="text-[11px] text-rose-900/85 font-japanese leading-relaxed">
+                          <p className="text-[11px] text-rose-900/85 dark:text-rose-200/80 font-japanese leading-relaxed">
                             食べる（たべる）ăn · 見る（みる）xem · 起きる（おきる）thức dậy · 寝る（ねる）ngủ · 借りる（かりる）mượn · 教える（おしえる）dạy
                           </p>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-amber-50/90 border border-amber-200/80 text-[11px] text-amber-900 leading-relaxed">
+                        <div className="p-2.5 rounded-lg bg-amber-50/90 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-900/60 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed">
                           <strong>Cảnh báo:</strong> Một số từ tận cùng いる・える vẫn là <strong>Nhóm I</strong> (帰る, 入る, 走る, 切る, 知る, 要る, 減る, 滑る...). Không thấy いる/える là mặc định xếp Nhóm II!
                         </div>
                       </div>
 
                       {/* Nhóm III */}
-                      <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2.5">
+                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-900/60 space-y-2.5">
                         <div>
-                          <div className="font-black text-amber-900">
+                          <div className="font-black text-amber-900 dark:text-amber-200">
                             3. Động từ Nhóm III — <span className="font-japanese">不規則動詞（ふきそくどうし）</span>
                           </div>
-                          <p className="text-amber-900/90 mt-1 leading-relaxed">
+                          <p className="text-amber-900/90 dark:text-amber-200/90 mt-1 leading-relaxed">
                             Có 2 động từ bất quy tắc gốc phải nhớ riêng:
                           </p>
                         </div>
-                        <div className="rounded-lg border border-amber-200 bg-white overflow-hidden">
+                        <div className="rounded-lg border border-amber-200 dark:border-amber-900/60 bg-white dark:bg-slate-900 overflow-hidden">
                           <table className="w-full text-xs text-left border-collapse">
-                            <thead className="bg-amber-100/70 text-amber-950 font-bold">
+                            <thead className="bg-amber-100/70 dark:bg-amber-950/70 text-amber-950 dark:text-amber-200 font-bold">
                               <tr>
                                 <th className="px-3 py-1.5">Từ điển</th>
                                 <th className="px-3 py-1.5">Nghĩa</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-amber-100">
+                            <tbody className="divide-y divide-amber-100 dark:divide-slate-800">
                               <tr>
-                                <td className="px-3 py-1.5 font-japanese font-bold text-gray-900">する</td>
-                                <td className="px-3 py-1.5 text-gray-700">làm</td>
+                                <td className="px-3 py-1.5 font-japanese font-bold text-gray-900 dark:text-slate-100">する</td>
+                                <td className="px-3 py-1.5 text-gray-700 dark:text-slate-300">làm</td>
                               </tr>
                               <tr>
-                                <td className="px-3 py-1.5 font-japanese font-bold text-gray-900">来る（くる）</td>
-                                <td className="px-3 py-1.5 text-gray-700">đến</td>
+                                <td className="px-3 py-1.5 font-japanese font-bold text-gray-900 dark:text-slate-100">来る（くる）</td>
+                                <td className="px-3 py-1.5 text-gray-700 dark:text-slate-300">đến</td>
                               </tr>
                             </tbody>
                           </table>
                         </div>
-                        <div className="bg-white/80 rounded-lg p-2.5 border border-amber-200/70 text-[11px] text-amber-950 space-y-1">
+                        <div className="bg-white/80 dark:bg-slate-900/80 rounded-lg p-2.5 border border-amber-200/70 dark:border-amber-900/50 text-[11px] text-amber-950 dark:text-amber-200 space-y-1">
                           <div className="font-bold">Danh động từ ghép với する chia giống する:</div>
                           <div className="font-japanese">
                             勉強する → 勉強します / 運動する → 運動します / 掃除する → 掃除します
@@ -821,7 +821,7 @@ export const VerbConjugationView: React.FC = () => {
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                           activeRuleFilter === 'all'
                             ? 'bg-rose-600 border-rose-600 text-white'
-                            : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                            : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
                         }`}
                       >
                         Tất cả 12 thể
@@ -834,7 +834,7 @@ export const VerbConjugationView: React.FC = () => {
                           className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                             activeRuleFilter === r.num
                               ? 'bg-rose-600 border-rose-600 text-white'
-                              : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                              : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
                           }`}
                         >
                           {r.num}. {r.title.replace('Thể ', '')}
@@ -848,28 +848,28 @@ export const VerbConjugationView: React.FC = () => {
                       ).map((rule) => (
                         <div
                           key={rule.id}
-                          className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-200/80 space-y-2.5"
+                          className="p-3.5 rounded-xl bg-gray-50/80 dark:bg-slate-800/70 border border-gray-200/80 dark:border-slate-700 space-y-2.5"
                         >
-                          <div className="flex items-start justify-between gap-2 border-b border-gray-200/70 pb-2">
+                          <div className="flex items-start justify-between gap-2 border-b border-gray-200/70 dark:border-slate-700 pb-2">
                             <div>
-                              <div className="font-black text-gray-900 text-xs sm:text-sm">
-                                <span className="text-rose-600 mr-1">{rule.num}.</span>
+                              <div className="font-black text-gray-900 dark:text-slate-100 text-xs sm:text-sm">
+                                <span className="text-rose-600 dark:text-rose-400 mr-1">{rule.num}.</span>
                                 {rule.title}{' '}
-                                <span className="font-japanese font-bold text-gray-500 text-xs">
+                                <span className="font-japanese font-bold text-gray-500 dark:text-slate-400 text-xs">
                                   — {rule.japaneseName}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-gray-600 mt-0.5 leading-relaxed">
+                              <p className="text-[11px] text-gray-600 dark:text-slate-400 mt-0.5 leading-relaxed">
                                 {rule.usage}
                               </p>
                             </div>
                           </div>
 
                           <div className="space-y-1.5 text-[11px] sm:text-xs">
-                            <div className="bg-white rounded-lg p-2 border border-gray-200/70">
-                              <span className="font-bold text-slate-800">Nhóm I:</span>{' '}
-                              <span className="text-gray-700">{rule.group1Rule}</span>
-                              <div className="font-japanese text-gray-900 font-semibold mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                            <div className="bg-white dark:bg-slate-900 rounded-lg p-2 border border-gray-200/70 dark:border-slate-700">
+                              <span className="font-bold text-slate-800 dark:text-slate-200">Nhóm I:</span>{' '}
+                              <span className="text-gray-700 dark:text-slate-300">{rule.group1Rule}</span>
+                              <div className="font-japanese text-gray-900 dark:text-slate-100 font-semibold mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
                                 {rule.group1Examples.map((ex) => (
                                   <span key={ex}>{ex}</span>
                                 ))}
@@ -877,16 +877,16 @@ export const VerbConjugationView: React.FC = () => {
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                              <div className="bg-white rounded-lg p-2 border border-gray-200/70">
-                                <span className="font-bold text-rose-800">Nhóm II:</span>{' '}
-                                <span className="text-gray-700">{rule.group2Rule}</span>
-                                <div className="font-japanese text-gray-900 font-semibold mt-0.5">
+                              <div className="bg-white dark:bg-slate-900 rounded-lg p-2 border border-gray-200/70 dark:border-slate-700">
+                                <span className="font-bold text-rose-800 dark:text-rose-300">Nhóm II:</span>{' '}
+                                <span className="text-gray-700 dark:text-slate-300">{rule.group2Rule}</span>
+                                <div className="font-japanese text-gray-900 dark:text-slate-100 font-semibold mt-0.5">
                                   {rule.group2Examples.join(' / ')}
                                 </div>
                               </div>
-                              <div className="bg-white rounded-lg p-2 border border-gray-200/70">
-                                <span className="font-bold text-amber-800">Nhóm III:</span>
-                                <div className="font-japanese text-gray-900 font-semibold mt-0.5">
+                              <div className="bg-white dark:bg-slate-900 rounded-lg p-2 border border-gray-200/70 dark:border-slate-700">
+                                <span className="font-bold text-amber-800 dark:text-amber-300">Nhóm III:</span>
+                                <div className="font-japanese text-gray-900 dark:text-slate-100 font-semibold mt-0.5">
                                   {rule.group3Examples.join(' / ')}
                                 </div>
                               </div>
@@ -894,9 +894,9 @@ export const VerbConjugationView: React.FC = () => {
                           </div>
 
                           {rule.extraTable && (
-                            <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                            <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                               <table className="w-full text-[11px] text-left border-collapse">
-                                <thead className="bg-gray-100 text-gray-700 font-bold">
+                                <thead className="bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 font-bold">
                                   <tr>
                                     {rule.extraTable.headers.map((h) => (
                                       <th key={h} className="px-2.5 py-1.5 whitespace-nowrap">
@@ -905,13 +905,13 @@ export const VerbConjugationView: React.FC = () => {
                                     ))}
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-gray-100">
+                                <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
                                   {rule.extraTable.rows.map((row, idx) => (
                                     <tr key={idx}>
                                       {row.map((cell, cIdx) => (
                                         <td
                                           key={cIdx}
-                                          className="px-2.5 py-1 font-japanese text-gray-800 whitespace-nowrap"
+                                          className="px-2.5 py-1 font-japanese text-gray-800 dark:text-slate-200 whitespace-nowrap"
                                         >
                                           {cell}
                                         </td>
@@ -924,25 +924,25 @@ export const VerbConjugationView: React.FC = () => {
                           )}
 
                           {rule.exceptionNote && (
-                            <div className="p-2 rounded-lg bg-amber-50 border border-amber-200/80 text-[11px] font-semibold text-amber-900">
+                            <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-900/60 text-[11px] font-semibold text-amber-900 dark:text-amber-200">
                               {rule.exceptionNote}
                             </div>
                           )}
 
                           {rule.exampleSentence && (
-                            <div className="p-2 rounded-lg bg-white border border-rose-100 flex items-center justify-between gap-2">
+                            <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-rose-100 dark:border-slate-700 flex items-center justify-between gap-2">
                               <div className="min-w-0">
-                                <div className="font-japanese font-bold text-gray-900">
+                                <div className="font-japanese font-bold text-gray-900 dark:text-slate-100">
                                   {rule.exampleSentence.jp}
                                 </div>
-                                <div className="text-[11px] text-rose-700">
+                                <div className="text-[11px] text-rose-700 dark:text-rose-400">
                                   {rule.exampleSentence.vi}
                                 </div>
                               </div>
                               <button
                                 type="button"
                                 onClick={() => speakJapanese(toSpeakableJapanese(rule.exampleSentence!.jp), 0.9)}
-                                className="p-1.5 rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50 shrink-0 cursor-pointer"
+                                className="p-1.5 rounded-lg text-gray-400 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 shrink-0 cursor-pointer"
                                 title="Nghe ví dụ"
                               >
                                 <Volume2 className="w-3.5 h-3.5" />
@@ -951,8 +951,8 @@ export const VerbConjugationView: React.FC = () => {
                           )}
 
                           {rule.structures && rule.structures.length > 0 && (
-                            <div className="text-[11px] text-gray-700 space-y-0.5">
-                              <span className="font-bold text-gray-800">Cấu trúc hay gặp:</span>
+                            <div className="text-[11px] text-gray-700 dark:text-slate-300 space-y-0.5">
+                              <span className="font-bold text-gray-800 dark:text-slate-200">Cấu trúc hay gặp:</span>
                               <ul className="list-disc list-inside space-y-0.5">
                                 {rule.structures.map((st) => (
                                   <li key={st}>{st}</li>
@@ -962,7 +962,7 @@ export const VerbConjugationView: React.FC = () => {
                           )}
 
                           {rule.tip && (
-                            <div className="p-2 rounded-lg bg-rose-50/70 border border-rose-100 text-[11px] text-rose-900 leading-relaxed">
+                            <div className="p-2 rounded-lg bg-rose-50/70 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/50 text-[11px] text-rose-900 dark:text-rose-200 leading-relaxed">
                               <strong>Lưu ý:</strong> {rule.tip}
                             </div>
                           )}
@@ -976,32 +976,32 @@ export const VerbConjugationView: React.FC = () => {
                 {handbookTab === 'summary' && (
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
                     <div className="space-y-2">
-                      <h4 className="font-black text-gray-900 text-xs sm:text-sm">
-                        III. Bảng tổng hợp nhanh 12 thể — Ví dụ: <span className="font-japanese text-rose-700">書く（かく）</span>
+                      <h4 className="font-black text-gray-900 dark:text-slate-100 text-xs sm:text-sm">
+                        III. Bảng tổng hợp nhanh 12 thể — Ví dụ: <span className="font-japanese text-rose-700 dark:text-rose-400">書く（かく）</span>
                       </h4>
-                      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                      <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                         <table className="w-full text-xs text-left border-collapse">
-                          <thead className="bg-gray-50 text-gray-700 font-bold border-b border-gray-200">
+                          <thead className="bg-gray-50 dark:bg-slate-800 text-gray-700 dark:text-slate-300 font-bold border-b border-gray-200 dark:border-slate-700">
                             <tr>
                               <th className="px-3 py-2">Thể</th>
                               <th className="px-3 py-2">Dạng chia</th>
                               <th className="px-3 py-2 text-right">Nghe</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-gray-100">
+                          <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
                             {KAKU_12_SUMMARY.map((row) => (
-                              <tr key={row.num} className="hover:bg-rose-50/30">
-                                <td className="px-3 py-1.5 font-semibold text-gray-700">
+                              <tr key={row.num} className="hover:bg-rose-50/30 dark:hover:bg-rose-950/30">
+                                <td className="px-3 py-1.5 font-semibold text-gray-700 dark:text-slate-300">
                                   {row.num}. {row.form}
                                 </td>
-                                <td className="px-3 py-1.5 font-japanese font-bold text-gray-900">
+                                <td className="px-3 py-1.5 font-japanese font-bold text-gray-900 dark:text-slate-100">
                                   {row.value}
                                 </td>
                                 <td className="px-3 py-1.5 text-right">
                                   <button
                                     type="button"
                                     onClick={() => speakJapanese(row.value, 0.88)}
-                                    className="p-1 rounded-md text-gray-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                                    className="p-1 rounded-md text-gray-400 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"
                                     title={`Nghe ${row.value}`}
                                   >
                                     <Volume2 className="w-3.5 h-3.5" />
@@ -1015,24 +1015,24 @@ export const VerbConjugationView: React.FC = () => {
                     </div>
 
                     <div className="space-y-3">
-                      <h4 className="font-black text-gray-900 text-xs sm:text-sm">
+                      <h4 className="font-black text-gray-900 dark:text-slate-100 text-xs sm:text-sm">
                         IV. Những ngoại lệ phải thuộc lòng
                       </h4>
-                      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                      <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                         <table className="w-full text-xs text-left border-collapse">
-                          <thead className="bg-amber-50 text-amber-950 font-bold border-b border-amber-200">
+                          <thead className="bg-amber-50 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200 font-bold border-b border-amber-200 dark:border-amber-900/60">
                             <tr>
                               <th className="px-3 py-2">Động từ</th>
                               <th className="px-3 py-2">Quy tắc đúng</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-gray-100">
+                          <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
                             {MUST_KNOW_EXCEPTIONS.map((item) => (
-                              <tr key={item.verb} className="hover:bg-amber-50/30">
-                                <td className="px-3 py-1.5 font-japanese font-bold text-rose-700 whitespace-nowrap">
+                              <tr key={item.verb} className="hover:bg-amber-50/30 dark:hover:bg-amber-950/30">
+                                <td className="px-3 py-1.5 font-japanese font-bold text-rose-700 dark:text-rose-400 whitespace-nowrap">
                                   {item.verb}
                                 </td>
-                                <td className="px-3 py-1.5 font-japanese font-semibold text-gray-900">
+                                <td className="px-3 py-1.5 font-japanese font-semibold text-gray-900 dark:text-slate-100">
                                   {item.rule}
                                 </td>
                               </tr>
@@ -1041,21 +1041,21 @@ export const VerbConjugationView: React.FC = () => {
                         </table>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-1.5">
-                        <div className="font-bold text-rose-900">
+                      <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/35 border border-rose-200/80 dark:border-rose-900/60 space-y-1.5">
+                        <div className="font-bold text-rose-900 dark:text-rose-200">
                           Đặc biệt: Đuôi いる・える nhưng vẫn thuộc Nhóm I
                         </div>
-                        <div className="flex flex-wrap gap-1.5 font-japanese font-bold text-gray-900">
+                        <div className="flex flex-wrap gap-1.5 font-japanese font-bold text-gray-900 dark:text-slate-100">
                           {GROUP1_IRU_ERU_EXCEPTIONS.map((w) => (
                             <span
                               key={w}
-                              className="px-2 py-0.5 rounded-md bg-white border border-rose-200 text-xs"
+                              className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-xs"
                             >
                               {w}
                             </span>
                           ))}
                         </div>
-                        <p className="text-[11px] text-rose-800">
+                        <p className="text-[11px] text-rose-800 dark:text-rose-300">
                           Không được thấy đuôi いる・える là mặc định xếp vào Nhóm II.
                         </p>
                       </div>
@@ -1067,19 +1067,19 @@ export const VerbConjugationView: React.FC = () => {
                 {handbookTab === 'confusing' && (
                   <div className="space-y-4 text-xs">
                     <div className="space-y-2">
-                      <h4 className="font-black text-gray-900 text-xs sm:text-sm">
+                      <h4 className="font-black text-gray-900 dark:text-slate-100 text-xs sm:text-sm">
                         V. Cách phân biệt nhanh các thể dễ nhầm
                       </h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {CONFUSING_FORMS_GUIDE.map((block) => (
                           <div
                             key={block.title}
-                            className="p-3 rounded-xl bg-gray-50 border border-gray-200/80 space-y-2"
+                            className="p-3 rounded-xl bg-gray-50 dark:bg-slate-800/70 border border-gray-200/80 dark:border-slate-700 space-y-2"
                           >
-                            <div className="font-bold text-gray-900">{block.title}</div>
-                            <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                            <div className="font-bold text-gray-900 dark:text-slate-100">{block.title}</div>
+                            <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                               <table className="w-full text-xs text-left border-collapse">
-                                <thead className="bg-gray-100 text-gray-700 font-bold">
+                                <thead className="bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 font-bold">
                                   <tr>
                                     {block.headers.map((h) => (
                                       <th key={h} className="px-2.5 py-1.5">
@@ -1088,11 +1088,11 @@ export const VerbConjugationView: React.FC = () => {
                                     ))}
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-gray-100">
+                                <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
                                   {block.rows.map((r, rIdx) => (
                                     <tr key={rIdx}>
                                       {r.map((c, cIdx) => (
-                                        <td key={cIdx} className="px-2.5 py-1 font-japanese font-bold text-gray-900">
+                                        <td key={cIdx} className="px-2.5 py-1 font-japanese font-bold text-gray-900 dark:text-slate-100">
                                           {c}
                                         </td>
                                       ))}
@@ -1101,42 +1101,42 @@ export const VerbConjugationView: React.FC = () => {
                                 </tbody>
                               </table>
                             </div>
-                            <p className="text-[11px] text-rose-800 leading-relaxed">{block.note}</p>
+                            <p className="text-[11px] text-rose-800 dark:text-rose-300 leading-relaxed">{block.note}</p>
                           </div>
                         ))}
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
-                      <h4 className="font-black text-amber-950 text-xs sm:text-sm">
+                    <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-900/60 space-y-2">
+                      <h4 className="font-black text-amber-950 dark:text-amber-200 text-xs sm:text-sm">
                         VI. Phương pháp luyện chia động từ hiệu quả
                       </h4>
-                      <p className="text-amber-900 leading-relaxed">
+                      <p className="text-amber-900 dark:text-amber-200/90 leading-relaxed">
                         Không nên học thuộc từng động từ một cách rời rạc. Hãy học theo nhóm và luyện chuyển đổi liên tục theo chuỗi 12 thể:
                       </p>
-                      <div className="p-2.5 rounded-lg bg-white border border-amber-200 font-japanese font-bold text-gray-900 leading-relaxed flex items-center justify-between gap-2">
+                      <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/60 font-japanese font-bold text-gray-900 dark:text-slate-100 leading-relaxed flex items-center justify-between gap-2">
                         <span>{DRILL_CHAIN_EXAMPLES[0]}</span>
                         <button
                           type="button"
                           onClick={() => speakJapanese(DRILL_CHAIN_EXAMPLES[0].replace(/→/g, '、'), 0.85)}
-                          className="p-1.5 rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50 shrink-0 cursor-pointer"
+                          className="p-1.5 rounded-lg text-gray-400 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 shrink-0 cursor-pointer"
                           title="Nghe chuỗi chia 書く"
                         >
                           <Volume2 className="w-4 h-4" />
                         </button>
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-amber-950">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-amber-950 dark:text-amber-200">
                         <span className="font-semibold">Sau đó thay bằng các động từ chuẩn:</span>
                         {DRILL_PRACTICE_VERBS.map((v) => (
                           <span
                             key={v}
-                            className="px-2 py-0.5 rounded-md bg-white border border-amber-200 font-japanese font-bold"
+                            className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/60 font-japanese font-bold"
                           >
                             {v}
                           </span>
                         ))}
                       </div>
-                      <p className="text-[11px] text-amber-900/90 leading-relaxed pt-1 border-t border-amber-200/70">
+                      <p className="text-[11px] text-amber-900/90 dark:text-amber-200/80 leading-relaxed pt-1 border-t border-amber-200/70 dark:border-amber-900/50">
                         <strong>Mở rộng trong bảng 12 thể &amp; Kính ngữ:</strong> Bảng tra cứu phía dưới có thêm cột <strong>Sai khiến bị động</strong> (〜させられる) và tab <strong>Kính ngữ Keigo</strong> (<span className="font-japanese">尊敬語・謙譲語</span>) để luyện toàn diện từ N5 lên N3–N2.
                       </p>
                     </div>
@@ -1147,16 +1147,16 @@ export const VerbConjugationView: React.FC = () => {
           </div>
 
           {/* Results Count Bar */}
-          <div className="flex items-center justify-between px-1 text-xs text-gray-500 font-medium">
+          <div className="flex items-center justify-between px-1 text-xs text-gray-500 dark:text-slate-400 font-medium">
             <span className="tabular-nums">
               {groupFilter === 'keigo' ? (
                 <>
-                  Hiển thị <strong className="text-gray-900">{filteredKeigo.length}</strong> /{' '}
+                  Hiển thị <strong className="text-gray-900 dark:text-slate-100">{filteredKeigo.length}</strong> /{' '}
                   {counts.keigo} động từ kính ngữ đặc biệt
                 </>
               ) : (
                 <>
-                  Hiển thị <strong className="text-gray-900">{filteredVerbs.length}</strong> /{' '}
+                  Hiển thị <strong className="text-gray-900 dark:text-slate-100">{filteredVerbs.length}</strong> /{' '}
                   {counts.all} động từ
                 </>
               )}
@@ -1169,12 +1169,12 @@ export const VerbConjugationView: React.FC = () => {
           {/* Table Render: Keigo vs Standard Verbs */}
           {groupFilter === 'keigo' ? (
             filteredKeigo.length > 0 ? (
-              <div className="bg-white rounded-2xl border border-gray-200/90 shadow-xs overflow-hidden">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/90 dark:border-slate-800 shadow-xs overflow-hidden transition-colors">
                 <div className="overflow-x-auto max-h-[70vh]">
                   <table className="w-full text-left border-collapse min-w-[980px]">
-                    <thead className="sticky top-0 z-20 bg-gray-900 text-white text-xs font-bold tracking-wide">
+                    <thead className="sticky top-0 z-20 bg-gray-900 dark:bg-slate-950 text-white text-xs font-bold tracking-wide">
                       <tr>
-                        <th className="py-3 px-3.5 sticky left-0 z-30 bg-gray-900 border-r border-gray-800">
+                        <th className="py-3 px-3.5 sticky left-0 z-30 bg-gray-900 dark:bg-slate-950 border-r border-gray-800">
                           Động từ đặc biệt
                         </th>
                         <th className="py-3 px-3 border-r border-gray-800">Loại</th>
@@ -1187,7 +1187,7 @@ export const VerbConjugationView: React.FC = () => {
                         <th className="py-3 px-3.5">Ghi chú sử dụng</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100 text-xs sm:text-sm">
+                    <tbody className="divide-y divide-gray-100 dark:divide-slate-800 text-xs sm:text-sm">
                       {filteredKeigo.map((item) => {
                         const isHonorific = item.keigoType === 'Tôn kính';
                         const keigoForms = [
@@ -1199,39 +1199,39 @@ export const VerbConjugationView: React.FC = () => {
                         ];
 
                         return (
-                          <tr key={item.id} className="hover:bg-rose-50/35 transition-colors">
-                            <td className="py-2.5 px-3.5 sticky left-0 z-10 bg-white border-r border-gray-100 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.05)] sm:shadow-none">
+                          <tr key={item.id} className="hover:bg-rose-50/35 dark:hover:bg-rose-950/25 transition-colors">
+                            <td className="py-2.5 px-3.5 sticky left-0 z-10 bg-white dark:bg-slate-900 border-r border-gray-100 dark:border-slate-800 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.05)] sm:shadow-none">
                               <button
                                 type="button"
                                 onClick={() => handlePlayAudio(item.verb, `${item.id}-root`)}
-                                className={`group flex items-center gap-1.5 font-japanese font-bold text-gray-900 hover:text-rose-700 transition-colors cursor-pointer whitespace-nowrap ${
-                                  activeAudioKey === `${item.id}-root` ? 'text-rose-600' : ''
+                                className={`group flex items-center gap-1.5 font-japanese font-bold text-gray-900 dark:text-slate-100 hover:text-rose-700 dark:hover:text-rose-400 transition-colors cursor-pointer whitespace-nowrap ${
+                                  activeAudioKey === `${item.id}-root` ? 'text-rose-600 dark:text-rose-400' : ''
                                 }`}
                               >
                                 <span>{item.verb}</span>
                                 <Volume2
                                   className={`w-3.5 h-3.5 shrink-0 transition-opacity ${
                                     activeAudioKey === `${item.id}-root`
-                                      ? 'opacity-100 text-rose-600'
-                                      : 'opacity-0 group-hover:opacity-70 text-gray-400'
+                                      ? 'opacity-100 text-rose-600 dark:text-rose-400'
+                                      : 'opacity-0 group-hover:opacity-70 text-gray-400 dark:text-slate-500'
                                   }`}
                                 />
                               </button>
                             </td>
 
-                            <td className="py-2.5 px-3 border-r border-gray-100 whitespace-nowrap">
+                            <td className="py-2.5 px-3 border-r border-gray-100 dark:border-slate-800 whitespace-nowrap">
                               <span
                                 className={`inline-block px-2 py-0.5 rounded-md text-[11px] font-bold border ${
                                   isHonorific
-                                    ? 'bg-amber-50 border-amber-200 text-amber-800'
-                                    : 'bg-rose-50 border-rose-200 text-rose-800'
+                                    ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300'
+                                    : 'bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300'
                                 }`}
                               >
                                 {item.keigoType}
                               </span>
                             </td>
 
-                            <td className="py-2.5 px-3 font-japanese font-semibold text-gray-700 border-r border-gray-100 whitespace-nowrap">
+                            <td className="py-2.5 px-3 font-japanese font-semibold text-gray-700 dark:text-slate-300 border-r border-gray-100 dark:border-slate-800 whitespace-nowrap">
                               {item.equivalent}
                             </td>
 
@@ -1240,31 +1240,31 @@ export const VerbConjugationView: React.FC = () => {
                               const isMasked = hideConjugations && !revealedCells.has(cellKey);
                               const isPlaying = activeAudioKey === cellKey;
                               return (
-                                <td key={f.key} className="py-2 px-2.5 border-r border-gray-100">
+                                <td key={f.key} className="py-2 px-2.5 border-r border-gray-100 dark:border-slate-800">
                                   <button
                                     type="button"
                                     onClick={() => handleCellClick(cellKey, f.value, true)}
                                     className={`group w-full text-left flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg font-japanese transition-all cursor-pointer whitespace-nowrap ${
                                       isMasked
-                                        ? 'bg-gray-100 text-transparent hover:bg-rose-50 select-none'
+                                        ? 'bg-gray-100 dark:bg-slate-800 text-transparent hover:bg-rose-50 dark:hover:bg-rose-950/50 select-none'
                                         : isPlaying
-                                        ? 'bg-rose-50 text-rose-700 font-bold'
-                                        : 'text-gray-800 hover:bg-gray-50 hover:text-rose-700 font-medium'
+                                        ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold'
+                                        : 'text-gray-800 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-rose-700 dark:hover:text-rose-400 font-medium'
                                     }`}
                                   >
                                     <span className={isMasked ? 'blur-[5px] select-none' : ''}>
                                       {f.value}
                                     </span>
                                     {isMasked ? (
-                                      <span className="text-[10px] font-sans font-bold text-gray-400 shrink-0">
+                                      <span className="text-[10px] font-sans font-bold text-gray-400 dark:text-slate-500 shrink-0">
                                         Mở
                                       </span>
                                     ) : (
                                       <Volume2
                                         className={`w-3 h-3 shrink-0 transition-opacity ${
                                           isPlaying
-                                            ? 'opacity-100 text-rose-600'
-                                            : 'opacity-0 group-hover:opacity-60 text-gray-400'
+                                            ? 'opacity-100 text-rose-600 dark:text-rose-400'
+                                            : 'opacity-0 group-hover:opacity-60 text-gray-400 dark:text-slate-500'
                                         }`}
                                       />
                                     )}
@@ -1273,7 +1273,7 @@ export const VerbConjugationView: React.FC = () => {
                               );
                             })}
 
-                            <td className="py-2.5 px-3.5 text-xs text-gray-600 leading-relaxed min-w-[200px]">
+                            <td className="py-2.5 px-3.5 text-xs text-gray-600 dark:text-slate-400 leading-relaxed min-w-[200px]">
                               {item.note}
                             </td>
                           </tr>
@@ -1284,8 +1284,8 @@ export const VerbConjugationView: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div className="bg-white rounded-2xl border border-dashed border-rose-200 p-10 text-center space-y-3">
-                <p className="text-sm font-bold text-gray-800">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-rose-200 dark:border-rose-900/60 p-10 text-center space-y-3">
+                <p className="text-sm font-bold text-gray-800 dark:text-slate-200">
                   Không tìm thấy kính ngữ khớp với "{searchQuery}"
                 </p>
                 <button
@@ -1298,13 +1298,13 @@ export const VerbConjugationView: React.FC = () => {
               </div>
             )
           ) : filteredVerbs.length > 0 ? (
-            <div className="bg-white rounded-2xl border border-gray-200/90 shadow-xs overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/90 dark:border-slate-800 shadow-xs overflow-hidden transition-colors">
               <div className="overflow-x-auto max-h-[70vh]">
                 <table className="w-full text-left border-collapse min-w-[820px]">
-                  <thead className="sticky top-0 z-20 bg-gray-900 text-white text-xs font-bold tracking-wide">
+                  <thead className="sticky top-0 z-20 bg-gray-900 dark:bg-slate-950 text-white text-xs font-bold tracking-wide">
                     <tr>
                       <th className="py-3 px-2.5 text-center w-14 border-r border-gray-800">Nhóm</th>
-                      <th className="py-3 px-3.5 sticky left-0 z-30 bg-gray-900 border-r border-gray-800">
+                      <th className="py-3 px-3.5 sticky left-0 z-30 bg-gray-900 dark:bg-slate-950 border-r border-gray-800">
                         Động từ gốc
                       </th>
                       <th className="py-3 px-3 border-r border-gray-800 whitespace-nowrap">Hán Việt</th>
@@ -1319,17 +1319,17 @@ export const VerbConjugationView: React.FC = () => {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100 text-xs sm:text-sm">
+                  <tbody className="divide-y divide-gray-100 dark:divide-slate-800 text-xs sm:text-sm">
                     {filteredVerbs.map((item) => {
                       const gStyle = GROUP_STYLES[item.group];
 
                       return (
                         <tr
                           key={item.id}
-                          className={`hover:bg-rose-50/40 transition-colors ${gStyle.rowTint}`}
+                          className={`hover:bg-rose-50/40 dark:hover:bg-rose-950/25 transition-colors ${gStyle.rowTint}`}
                         >
                           {/* Group */}
-                          <td className="py-2.5 px-2.5 text-center border-r border-gray-100">
+                          <td className="py-2.5 px-2.5 text-center border-r border-gray-100 dark:border-slate-800">
                             <span
                               className={`inline-block min-w-[28px] py-0.5 px-1.5 text-[11px] font-black rounded-md border tabular-nums ${gStyle.textClass}`}
                             >
@@ -1338,12 +1338,12 @@ export const VerbConjugationView: React.FC = () => {
                           </td>
 
                           {/* Dictionary Form (Sticky on horizontal scroll) */}
-                          <td className="py-2.5 px-3.5 sticky left-0 z-10 bg-white border-r border-gray-100 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.05)] sm:shadow-none">
+                          <td className="py-2.5 px-3.5 sticky left-0 z-10 bg-white dark:bg-slate-900 border-r border-gray-100 dark:border-slate-800 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.05)] sm:shadow-none">
                             <button
                               type="button"
                               onClick={() => handlePlayAudio(item.dict, `${item.id}-dict`)}
-                              className={`group flex items-center gap-1.5 font-japanese font-bold text-gray-900 hover:text-rose-700 transition-colors cursor-pointer whitespace-nowrap ${
-                                activeAudioKey === `${item.id}-dict` ? 'text-rose-600' : ''
+                              className={`group flex items-center gap-1.5 font-japanese font-bold text-gray-900 dark:text-slate-100 hover:text-rose-700 dark:hover:text-rose-400 transition-colors cursor-pointer whitespace-nowrap ${
+                                activeAudioKey === `${item.id}-dict` ? 'text-rose-600 dark:text-rose-400' : ''
                               }`}
                               title={`Nghe phát âm: ${item.dict}`}
                             >
@@ -1351,20 +1351,20 @@ export const VerbConjugationView: React.FC = () => {
                               <Volume2
                                 className={`w-3.5 h-3.5 shrink-0 transition-opacity ${
                                   activeAudioKey === `${item.id}-dict`
-                                    ? 'opacity-100 text-rose-600'
-                                    : 'opacity-0 group-hover:opacity-70 text-gray-400'
+                                    ? 'opacity-100 text-rose-600 dark:text-rose-400'
+                                    : 'opacity-0 group-hover:opacity-70 text-gray-400 dark:text-slate-500'
                                 }`}
                               />
                             </button>
                           </td>
 
                           {/* Han Viet */}
-                          <td className="py-2.5 px-3 text-xs font-bold text-amber-700 border-r border-gray-100 whitespace-nowrap">
-                            {item.hanViet || <span className="text-gray-300 font-normal">—</span>}
+                          <td className="py-2.5 px-3 text-xs font-bold text-amber-700 dark:text-amber-400 border-r border-gray-100 dark:border-slate-800 whitespace-nowrap">
+                            {item.hanViet || <span className="text-gray-300 dark:text-slate-600 font-normal">—</span>}
                           </td>
 
                           {/* Meaning */}
-                          <td className="py-2.5 px-3.5 text-gray-700 font-semibold border-r border-gray-100 whitespace-nowrap">
+                          <td className="py-2.5 px-3.5 text-gray-700 dark:text-slate-300 font-semibold border-r border-gray-100 dark:border-slate-800 whitespace-nowrap">
                             {item.meaning}
                           </td>
 
@@ -1378,17 +1378,17 @@ export const VerbConjugationView: React.FC = () => {
                             return (
                               <td
                                 key={col.key}
-                                className="py-2 px-2.5 border-r last:border-r-0 border-gray-100"
+                                className="py-2 px-2.5 border-r last:border-r-0 border-gray-100 dark:border-slate-800"
                               >
                                 <button
                                   type="button"
                                   onClick={() => handleCellClick(cellKey, value, true)}
                                   className={`group w-full text-left flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg font-japanese transition-all cursor-pointer whitespace-nowrap ${
                                     isMasked
-                                      ? 'bg-gray-100 text-transparent hover:bg-rose-50 select-none'
+                                      ? 'bg-gray-100 dark:bg-slate-800 text-transparent hover:bg-rose-50 dark:hover:bg-rose-950/50 select-none'
                                       : isPlaying
-                                      ? 'bg-rose-50 text-rose-700 font-bold'
-                                      : 'text-gray-800 hover:bg-gray-50 hover:text-rose-700 font-medium'
+                                      ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold'
+                                      : 'text-gray-800 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-rose-700 dark:hover:text-rose-400 font-medium'
                                   }`}
                                   title={isMasked ? 'Chạm để xem & nghe đáp án' : `Nghe: ${value}`}
                                 >
@@ -1396,15 +1396,15 @@ export const VerbConjugationView: React.FC = () => {
                                     {value}
                                   </span>
                                   {isMasked ? (
-                                    <span className="text-[10px] font-sans font-bold text-gray-400 shrink-0">
+                                    <span className="text-[10px] font-sans font-bold text-gray-400 dark:text-slate-500 shrink-0">
                                       Mở
                                     </span>
                                   ) : (
                                     <Volume2
                                       className={`w-3 h-3 shrink-0 transition-opacity ${
                                         isPlaying
-                                          ? 'opacity-100 text-rose-600'
-                                          : 'opacity-0 group-hover:opacity-60 text-gray-400'
+                                          ? 'opacity-100 text-rose-600 dark:text-rose-400'
+                                          : 'opacity-0 group-hover:opacity-60 text-gray-400 dark:text-slate-500'
                                       }`}
                                     />
                                   )}
@@ -1420,8 +1420,8 @@ export const VerbConjugationView: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-dashed border-rose-200 p-10 text-center space-y-3">
-              <p className="text-sm font-bold text-gray-800">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-rose-200 dark:border-rose-900/60 p-10 text-center space-y-3">
+              <p className="text-sm font-bold text-gray-800 dark:text-slate-200">
                 Không tìm thấy động từ khớp với "{searchQuery}"
               </p>
               <button
@@ -1442,21 +1442,21 @@ export const VerbConjugationView: React.FC = () => {
         /* ================= PRACTICE DRILL VIEW ================= */
         <div className="max-w-3xl mx-auto space-y-4">
           {/* Practice Controls & Stats */}
-          <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-3.5 sm:p-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-gray-100">
-              <div className="flex items-center gap-3 text-xs font-semibold text-gray-600 tabular-nums">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-xs p-3.5 sm:p-4 space-y-3 transition-colors">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-gray-100 dark:border-slate-800">
+              <div className="flex items-center gap-3 text-xs font-semibold text-gray-600 dark:text-slate-400 tabular-nums">
                 <span>
-                  Đúng: <strong className="text-emerald-600">{stats.correct}</strong>/{stats.total}
+                  Đúng: <strong className="text-emerald-600 dark:text-emerald-400">{stats.correct}</strong>/{stats.total}
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  Chuỗi đúng: <strong className="text-rose-600">{stats.streak}</strong>
+                  Chuỗi đúng: <strong className="text-rose-600 dark:text-rose-400">{stats.streak}</strong>
                 </span>
                 {stats.bestStreak > 1 && (
                   <>
                     <span aria-hidden="true">·</span>
                     <span>
-                      Kỷ lục: <strong className="text-amber-600">{stats.bestStreak}</strong>
+                      Kỷ lục: <strong className="text-amber-600 dark:text-amber-400">{stats.bestStreak}</strong>
                     </span>
                   </>
                 )}
@@ -1468,7 +1468,7 @@ export const VerbConjugationView: React.FC = () => {
                   setStats({ total: 0, correct: 0, streak: 0, bestStreak: 0 });
                   handleStartNewQuestion();
                 }}
-                className="flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-rose-600 transition-colors cursor-pointer"
+                className="flex items-center gap-1 text-xs font-bold text-gray-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Làm mới điểm</span>
@@ -1478,8 +1478,8 @@ export const VerbConjugationView: React.FC = () => {
             {/* Scope & Form Selectors */}
             <div className="space-y-2.5">
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-gray-500 block">Phạm vi nhóm:</label>
-                <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-xl">
+                <label className="text-[11px] font-bold text-gray-500 dark:text-slate-400 block">Phạm vi nhóm:</label>
+                <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 dark:bg-slate-800 rounded-xl">
                   {(['all', 'III', 'II', 'I'] as const).map((g) => (
                     <button
                       key={g}
@@ -1490,8 +1490,8 @@ export const VerbConjugationView: React.FC = () => {
                       }}
                       className={`flex-1 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         practiceGroup === g
-                          ? 'bg-white text-rose-700 shadow-2xs'
-                          : 'text-gray-600 hover:text-gray-900'
+                          ? 'bg-white dark:bg-slate-700 text-rose-700 dark:text-rose-300 shadow-2xs'
+                          : 'text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white'
                       }`}
                     >
                       {g === 'all' ? 'Tất cả' : `Nhóm ${g}`}
@@ -1501,7 +1501,7 @@ export const VerbConjugationView: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-gray-500 block">Thể cần luyện:</label>
+                <label className="text-[11px] font-bold text-gray-500 dark:text-slate-400 block">Thể cần luyện:</label>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
@@ -1512,7 +1512,7 @@ export const VerbConjugationView: React.FC = () => {
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                       practiceForm === 'random-all'
                         ? 'bg-rose-600 border-rose-600 text-white'
-                        : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                        : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
                     }`}
                   >
                     Ngẫu nhiên (11 thể)
@@ -1526,7 +1526,7 @@ export const VerbConjugationView: React.FC = () => {
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                       practiceForm === 'random-basic'
                         ? 'bg-rose-600 border-rose-600 text-white'
-                        : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                        : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
                     }`}
                   >
                     Ngẫu nhiên (4 thể cơ bản)
@@ -1542,7 +1542,7 @@ export const VerbConjugationView: React.FC = () => {
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                         practiceForm === f.key
                           ? 'bg-rose-600 border-rose-600 text-white'
-                          : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                          : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
                       }`}
                     >
                       {f.shortLabel}
@@ -1554,14 +1554,14 @@ export const VerbConjugationView: React.FC = () => {
           </div>
 
           {/* Question Card */}
-          <div className="bg-white rounded-3xl border border-gray-200/90 shadow-sm p-5 sm:p-7 space-y-6">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-gray-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-6 transition-colors">
             <div className="text-center space-y-2.5">
-              <div className="text-xs font-semibold text-gray-500 flex flex-wrap items-center justify-center gap-2">
+              <div className="text-xs font-semibold text-gray-500 dark:text-slate-400 flex flex-wrap items-center justify-center gap-2">
                 <span>Nhóm {question.verb.group}</span>
                 {question.verb.hanViet && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="font-bold text-amber-700">{question.verb.hanViet}</span>
+                    <span className="font-bold text-amber-700 dark:text-amber-400">{question.verb.hanViet}</span>
                   </>
                 )}
                 <span aria-hidden="true">·</span>
@@ -1569,25 +1569,25 @@ export const VerbConjugationView: React.FC = () => {
               </div>
 
               <div className="flex items-center justify-center gap-2.5 pt-1">
-                <span className="text-3xl sm:text-4xl font-black font-japanese text-gray-900">
+                <span className="text-3xl sm:text-4xl font-black font-japanese text-gray-900 dark:text-slate-100">
                   {question.verb.dict}
                 </span>
                 <button
                   type="button"
                   onClick={() => speakJapanese(question.verb.dict, 0.88)}
-                  className="p-2 rounded-xl bg-gray-100 hover:bg-rose-50 text-gray-600 hover:text-rose-600 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-gray-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-gray-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
                   title="Nghe thể từ điển"
                 >
                   <Volume2 className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="text-sm sm:text-base font-bold text-gray-600">
+              <div className="text-sm sm:text-base font-bold text-gray-600 dark:text-slate-300">
                 {question.verb.meaning}
               </div>
 
               <div className="pt-2">
-                <span className="inline-block px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-bold">
+                <span className="inline-block px-3.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs sm:text-sm font-bold">
                   Chuyển sang {FORM_LABEL_MAP[question.targetForm]}:
                 </span>
               </div>
@@ -1601,14 +1601,14 @@ export const VerbConjugationView: React.FC = () => {
                 const hasAnswered = selectedOption !== null;
 
                 let btnClass =
-                  'bg-gray-50/80 border-gray-200 text-gray-900 hover:border-rose-300 hover:bg-rose-50/40';
+                  'bg-gray-50/80 dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 text-gray-900 dark:text-slate-100 hover:border-rose-300 dark:hover:border-rose-600 hover:bg-rose-50/40 dark:hover:bg-rose-950/30';
                 if (hasAnswered) {
                   if (isCorrectAnswer) {
-                    btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                    btnClass = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
                   } else if (isSelected) {
-                    btnClass = 'bg-rose-50 border-rose-500 text-rose-900';
+                    btnClass = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200';
                   } else {
-                    btnClass = 'bg-gray-50/50 border-gray-200/70 text-gray-400';
+                    btnClass = 'bg-gray-50/50 dark:bg-slate-800/40 border-gray-200/70 dark:border-slate-700/60 text-gray-400 dark:text-slate-500';
                   }
                 }
 
@@ -1621,16 +1621,16 @@ export const VerbConjugationView: React.FC = () => {
                     className={`flex items-center justify-between px-4 py-3.5 rounded-2xl border-2 text-base sm:text-lg font-japanese font-bold transition-all cursor-pointer disabled:cursor-default text-left ${btnClass}`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className="text-xs font-sans font-bold text-gray-400 w-5 text-left shrink-0">
+                      <span className="text-xs font-sans font-bold text-gray-400 dark:text-slate-500 w-5 text-left shrink-0">
                         {String.fromCharCode(65 + idx)}.
                       </span>
                       <span>{option}</span>
                     </span>
                     {hasAnswered && isCorrectAnswer && (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     )}
                     {hasAnswered && isSelected && !isCorrectAnswer && (
-                      <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
+                      <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                     )}
                   </button>
                 );
@@ -1639,15 +1639,15 @@ export const VerbConjugationView: React.FC = () => {
 
             {/* Feedback & Full 11-Form Conjugation Review */}
             {selectedOption !== null && (
-              <div className="pt-4 border-t border-gray-100 space-y-4">
+              <div className="pt-4 border-t border-gray-100 dark:border-slate-800 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-xs sm:text-sm font-bold">
                     {selectedOption === question.verb[question.targetForm] ? (
-                      <span className="text-emerald-700">
+                      <span className="text-emerald-700 dark:text-emerald-400">
                         Chính xác! {question.verb.dict} → {question.verb[question.targetForm]}
                       </span>
                     ) : (
-                      <span className="text-rose-700">
+                      <span className="text-rose-700 dark:text-rose-400">
                         Chưa đúng — Đáp án đúng là{' '}
                         <strong className="font-japanese text-base">
                           {question.verb[question.targetForm]}
@@ -1677,14 +1677,14 @@ export const VerbConjugationView: React.FC = () => {
                       }
                       className={`p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
                         col.key === question.targetForm
-                          ? 'bg-rose-50/80 border-rose-200'
-                          : 'bg-gray-50 border-gray-200/80 hover:bg-gray-100'
+                          ? 'bg-rose-50/80 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800'
+                          : 'bg-gray-50 dark:bg-slate-800/80 border-gray-200/80 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-700'
                       }`}
                     >
-                      <span className="text-[10px] font-bold text-gray-500 block">
+                      <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 block">
                         {col.label}
                       </span>
-                      <span className="text-xs sm:text-sm font-bold font-japanese text-gray-900 mt-0.5 block">
+                      <span className="text-xs sm:text-sm font-bold font-japanese text-gray-900 dark:text-slate-100 mt-0.5 block">
                         {question.verb[col.key]}
                       </span>
                     </button>
