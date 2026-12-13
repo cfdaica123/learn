@@ -13,6 +13,7 @@ import { TopicVocabularyView } from './components/TopicVocabularyView';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { ResetConfirmModal } from './components/ResetConfirmModal';
 import { BackupModal } from './components/BackupModal';
+import { getSpeechMuted, setSpeechMuted } from './utils/speech';
 import { Sparkles } from 'lucide-react';
 
 const STORAGE_KEY_MASTERED = 'minna_mastered_words';
@@ -22,6 +23,7 @@ const STORAGE_KEY_STARRED = 'minna_starred_words';
 export default function App() {
   const [currentMode, setCurrentMode] = useState<StudyMode>('flashcard');
   const [currentLevel, setCurrentLevel] = useState<JLPTLevel>('N5');
+  const [isSoundMuted, setIsSoundMuted] = useState<boolean>(() => getSpeechMuted());
 
   // Filter state
   const [filter, setFilter] = useState<FilterState>({
@@ -160,6 +162,17 @@ export default function App() {
     setTimeout(() => {
       setToastMessage(null);
     }, 3500);
+  };
+
+  const handleToggleSound = () => {
+    const nextMuted = !isSoundMuted;
+    setSpeechMuted(nextMuted);
+    setIsSoundMuted(nextMuted);
+    showToast(
+      nextMuted
+        ? 'Đã tắt toàn bộ âm thanh web — cậu nghe nhạc thoải mái nhé!'
+        : 'Đã bật lại âm thanh phát âm tiếng Nhật.'
+    );
   };
 
   const handleImportBackup = (
@@ -311,6 +324,8 @@ export default function App() {
         totalVocabularyCount={levelVocabulary.length}
         onResetProgress={() => setIsResetModalOpen(true)}
         onOpenBackupModal={() => setIsBackupModalOpen(true)}
+        isSoundMuted={isSoundMuted}
+        onToggleSound={handleToggleSound}
       />
 
       {/* Main Content Area */}

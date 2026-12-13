@@ -1,6 +1,6 @@
 import React from 'react';
 import { StudyMode, JLPTLevel } from '../types';
-import { BookOpen, Sparkles, CheckCircle2, RotateCw, Trophy, BookMarked, HardDrive, TableProperties, FolderOpen, Columns2 } from 'lucide-react';
+import { BookOpen, Sparkles, CheckCircle2, RotateCw, Trophy, BookMarked, HardDrive, TableProperties, FolderOpen, Columns2, Volume2, VolumeX } from 'lucide-react';
 import mountainLogoImg from '../assets/images/mountain_logo_1792384187876.jpg';
 
 interface HeaderProps {
@@ -13,6 +13,8 @@ interface HeaderProps {
   totalVocabularyCount: number;
   onResetProgress: () => void;
   onOpenBackupModal?: () => void;
+  isSoundMuted: boolean;
+  onToggleSound: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -25,6 +27,8 @@ export const Header: React.FC<HeaderProps> = ({
   totalVocabularyCount,
   onResetProgress,
   onOpenBackupModal,
+  isSoundMuted,
+  onToggleSound,
 }) => {
   const percentMastered = totalVocabularyCount > 0 
     ? Math.round((masteredCount / totalVocabularyCount) * 100) 
@@ -120,6 +124,32 @@ export const Header: React.FC<HeaderProps> = ({
                 />
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={onToggleSound}
+              aria-pressed={isSoundMuted}
+              aria-label={isSoundMuted ? 'Bật lại âm thanh web' : 'Tắt âm thanh web'}
+              title={
+                isSoundMuted
+                  ? 'Âm thanh web đang TẮT — bấm để bật lại phát âm'
+                  : 'Đang bật phát âm — bấm để TẮT toàn bộ âm thanh web (tiện khi nghe nhạc trên iPhone)'
+              }
+              className={`flex items-center gap-1 p-1 sm:px-2 sm:py-1 rounded-lg transition-colors active:scale-95 text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 ${
+                isSoundMuted
+                  ? 'bg-rose-100 text-rose-700 hover:bg-rose-200/80'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+              }`}
+            >
+              {isSoundMuted ? (
+                <VolumeX className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+              ) : (
+                <Volume2 className="w-3.5 h-3.5 text-gray-600 shrink-0" />
+              )}
+              <span className="hidden md:inline text-[11px]">
+                {isSoundMuted ? 'Đã tắt âm' : 'Âm thanh'}
+              </span>
+            </button>
 
             {onOpenBackupModal && (
               <button
