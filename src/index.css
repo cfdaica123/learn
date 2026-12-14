@@ -67,6 +67,115 @@
   word-break: break-word;
 }
 
+/* Verb Action Motion Scene Keyframes (compositor-only: transform & opacity) */
+@keyframes action-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes action-walk {
+  0%, 100% { transform: translateX(-18px) translateY(0px); }
+  25% { transform: translateX(-6px) translateY(-4px); }
+  50% { transform: translateX(8px) translateY(0px); }
+  75% { transform: translateX(20px) translateY(-4px); }
+}
+@keyframes action-push-right {
+  0%, 15% { transform: translateX(0px); }
+  65%, 85% { transform: translateX(22px); }
+  100% { transform: translateX(0px); }
+}
+@keyframes action-pull-left {
+  0%, 15% { transform: translateX(20px); }
+  65%, 85% { transform: translateX(-6px); }
+  100% { transform: translateX(20px); }
+}
+@keyframes action-swing-open {
+  0%, 15% { transform: scaleX(1); }
+  65%, 88% { transform: scaleX(0.28); }
+  100% { transform: scaleX(1); }
+}
+@keyframes action-swing-close {
+  0%, 15% { transform: scaleX(0.28); }
+  65%, 88% { transform: scaleX(1); }
+  100% { transform: scaleX(0.28); }
+}
+@keyframes action-arc-throw {
+  0% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+  45% { transform: translate(34px, -28px) scale(0.96); opacity: 1; }
+  85% { transform: translate(66px, 6px) scale(0.9); opacity: 0.95; }
+  100% { transform: translate(66px, 6px) scale(0.85); opacity: 0; }
+}
+@keyframes action-drop-down {
+  0%, 15% { transform: translateY(-18px); opacity: 0.3; }
+  55%, 82% { transform: translateY(10px); opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+@keyframes action-float-up {
+  0% { transform: translateY(8px) scale(0.9); opacity: 0; }
+  35%, 70% { transform: translateY(-10px) scale(1); opacity: 1; }
+  100% { transform: translateY(-20px) scale(1.06); opacity: 0; }
+}
+@keyframes action-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes action-tilt-drink {
+  0%, 15% { transform: translate(0px, 0px) rotate(0deg); }
+  55%, 82% { transform: translate(-8px, -10px) rotate(-32deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+@keyframes action-wipe {
+  0%, 100% { transform: translateX(-14px) rotate(-6deg); }
+  50% { transform: translateX(16px) rotate(6deg); }
+}
+@keyframes action-shake {
+  0%, 100% { transform: translateX(0px) rotate(0deg); }
+  20% { transform: translateX(-3px) rotate(-3deg); }
+  40% { transform: translateX(3px) rotate(3deg); }
+  60% { transform: translateX(-2px) rotate(-2deg); }
+  80% { transform: translateX(2px) rotate(2deg); }
+}
+@keyframes action-pulse-glow {
+  0%, 100% { transform: scale(0.94); opacity: 0.45; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes action-write-glide {
+  0% { transform: translate(-18px, 0px); }
+  25% { transform: translate(-6px, -4px); }
+  50% { transform: translate(6px, 0px); }
+  75% { transform: translate(18px, -3px); }
+  100% { transform: translate(-18px, 0px); }
+}
+
+.action-anim {
+  animation-duration: var(--action-dur, 2.4s);
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-play-state: var(--action-play, running);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.action-bob { animation-name: action-bob; }
+.action-walk { animation-name: action-walk; animation-timing-function: linear; }
+.action-push-right { animation-name: action-push-right; }
+.action-pull-left { animation-name: action-pull-left; }
+.action-swing-open { animation-name: action-swing-open; transform-origin: left center; }
+.action-swing-close { animation-name: action-swing-close; transform-origin: left center; }
+.action-arc-throw { animation-name: action-arc-throw; animation-timing-function: ease-out; }
+.action-drop-down { animation-name: action-drop-down; }
+.action-float-up { animation-name: action-float-up; animation-timing-function: ease-out; }
+.action-spin { animation-name: action-spin; animation-timing-function: linear; }
+.action-tilt-drink { animation-name: action-tilt-drink; }
+.action-wipe { animation-name: action-wipe; animation-timing-function: ease-in-out; }
+.action-shake { animation-name: action-shake; }
+.action-pulse-glow { animation-name: action-pulse-glow; }
+.action-write-glide { animation-name: action-write-glide; animation-timing-function: ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .action-anim {
+    animation: none !important;
+  }
+}
+
 /* Better mobile touch experience */
 button, [role="button"] {
   touch-action: manipulation;
